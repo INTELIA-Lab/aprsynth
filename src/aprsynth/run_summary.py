@@ -27,7 +27,7 @@ STAGE_FILES = {
 def start_run(config: GenerationConfig) -> dict:
     now = utc_now()
     run_id = f"{config.run_name}-{utc_stamp()}"
-    run_summary = {
+    run_summary: dict = {
         "run_id": run_id,
         "run_name": config.run_name,
         "created_at": now,
