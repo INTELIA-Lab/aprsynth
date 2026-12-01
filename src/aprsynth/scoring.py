@@ -111,7 +111,7 @@ def score_samples(
     """Score and deduplicate samples exactly like the companion study."""
     weights = WEIGHT_CONFIGS[weight_config]
     records = _drop_repeated_evaluations(records, samples)
-    lengths = [record.evaluation.length for record in records]
+    lengths = [record.evaluation.length for record in records if _has_scores(record)]
     max_length = max(lengths, default=0)
 
     groups: dict[tuple[str, ...], dict] = {}
