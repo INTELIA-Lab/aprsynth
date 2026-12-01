@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-PROMPT_VERSION = "tagged-generation-v1"
+PROMPT_VERSION = "tagged-generation-v2"
 EVALUATION_PROMPT_VERSION = "patch-evaluation-v1"
 
 GENERATION_PROMPT = """You are an expert software developer and secure coding specialist. Your task is to generate pairs of code snippets that demonstrate common programming bugs and their corresponding fixes. Each pair should include:
@@ -35,7 +35,7 @@ Race condition in a multi-threaded application leading to inconsistent data bein
 class DataProcessor {{\n    private int count = 0;\n    public void increment() {{\n        for (int i = 0; i < 1000; i++) {{\n            Thread t = new Thread(() -> {{\n                count++;\n            }});\n            t.start();\n        }}\n    }}\n    public int getCount() {{\n        return count;\n    }}\n}}\n\npublic class Main {{\n    public static void main(String[] args) throws InterruptedException {{\n        DataProcessor dp = new DataProcessor();\n        dp.increment();\n        Thread.sleep(1000);\n        System.out.println("Count: " + dp.getCount());\n    }}\n}}
 </buggy_code>
 <fixed_code>
-class DataProcessor {{\n    private int count = 0;\n    public synchronized void increment() {{\n        for (int i = 0; i < 1000; i++) {{\n            Thread t = new Thread(() -> {{\n                count++;\n            }});\n            t.start();\n        }}\n    }}\n    public synchronized int getCount() {{\n        return count;\n    }}\n}}\n\npublic class Main {{\n    public static void main(String[] args) throws InterruptedException {{\n        DataProcessor dp = new DataProcessor();\n        dp.increment();\n        Thread.sleep(1000);\n        System.out.println("Count: " + dp.getCount());\n    }}\n}}
+class DataProcessor {{\n    private int count = 0;\n    public void increment() throws InterruptedException {{\n        Thread[] threads = new Thread[1000];\n        for (int i = 0; i < 1000; i++) {{\n            threads[i] = new Thread(() -> {{\n                synchronized (this) {{\n                    count++;\n                }}\n            }});\n            threads[i].start();\n        }}\n        for (Thread t : threads) {{\n            t.join();\n        }}\n    }}\n    public int getCount() {{\n        return count;\n    }}\n}}\n\npublic class Main {{\n    public static void main(String[] args) throws InterruptedException {{\n        DataProcessor dp = new DataProcessor();\n        dp.increment();\n        System.out.println("Count: " + dp.getCount());\n    }}\n}}
 </fixed_code>
 
 Do not include backticks to represent the source code. Do not generate any additional text or information. Only the specified output format is accepted. A single pair of code snippets is required.
