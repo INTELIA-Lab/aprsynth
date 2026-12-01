@@ -1,0 +1,72 @@
+run_name: demo
+output_dir: reference/ref_101
+models:
+- provider: openai_compatible
+  base_url: http://localhost:8137/v1
+  name: Qwen/Qwen2.5-32B-Instruct
+  api_key: null
+  request_timeout: 120.0
+  run_name: null
+  output_dir: null
+  random_seed: null
+  serve:
+    require_launch: true
+    port: 8137
+    tensor_parallel_size: 1
+    dtype: bfloat16
+    gpu_memory_utilization: 0.9
+    max_model_len: null
+    cuda_visible_devices: '2'
+    attention_backend: null
+    extra_args:
+    - --host
+    - 127.0.0.1
+    readiness_timeout: 1200.0
+    log_file: reference/ref_101_vllm.log
+evaluators:
+- provider: openai_compatible
+  base_url: http://localhost:8137/v1
+  name: Qwen/Qwen2.5-32B-Instruct
+  api_key: null
+  request_timeout: 120.0
+  run_name: null
+  output_dir: null
+  random_seed: null
+  serve:
+    require_launch: true
+    port: 8137
+    tensor_parallel_size: 1
+    dtype: bfloat16
+    gpu_memory_utilization: 0.9
+    max_model_len: null
+    cuda_visible_devices: '2'
+    attention_backend: null
+    extra_args:
+    - --host
+    - 127.0.0.1
+    readiness_timeout: 1200.0
+    log_file: reference/ref_101_vllm.log
+generation:
+  num_examples: 100
+  workers: 1
+  temperature: 0.7
+  max_tokens: 2048
+  random_seed: 42
+  sampling: stratified
+  languages: null
+  bugs: null
+validation:
+  max_retries: 2
+  min_code_lines: 5
+  require_difference: true
+  max_changed_line_ratio: null
+evaluation:
+  enabled: true
+  temperature: 0.2
+  max_output_tokens: 512
+  workers: 1
+  max_retries: 2
+  random_seed: 42
+selection:
+  threshold: 8.5
+  weight_config: balanced

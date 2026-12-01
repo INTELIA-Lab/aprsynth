@@ -1,0 +1,104 @@
+{
+  "run_id": "demo-20261201T183925Z",
+  "run_name": "demo",
+  "created_at": "2026-12-01T18:39:25+00:00",
+  "updated_at": "2026-12-01T19:15:59+00:00",
+  "generation": {
+    "started_at": "2026-12-01T18:39:25+00:00",
+    "completed_at": "2026-12-01T19:10:50+00:00",
+    "requested_samples": 100,
+    "valid_samples": 100,
+    "invalid_samples": 0,
+    "runs": [
+      {
+        "model": "Qwen/Qwen2.5-32B-Instruct",
+        "output_dir": "reference/ref_101",
+        "valid_samples": 100,
+        "invalid_samples": 0,
+        "started_at": "2026-12-01T18:40:07+00:00",
+        "completed_at": "2026-12-01T19:10:16+00:00"
+      }
+    ]
+  },
+  "evaluation": {
+    "started_at": "2026-12-01T19:10:50+00:00",
+    "completed_at": "2026-12-01T19:15:59+00:00",
+    "total_evaluations": 100,
+    "valid_evaluations": 100,
+    "invalid_evaluations": 0,
+    "runs": [
+      {
+        "evaluator_model": "Qwen/Qwen2.5-32B-Instruct",
+        "total_evaluations": 100,
+        "valid_evaluations": 100,
+        "invalid_evaluations": 0,
+        "started_at": "2026-12-01T19:11:48+00:00",
+        "completed_at": "2026-12-01T19:15:25+00:00"
+      }
+    ]
+  },
+  "selection": {
+    "started_at": "2026-12-01T19:15:59+00:00",
+    "completed_at": "2026-12-01T19:15:59+00:00",
+    "threshold": 8.5,
+    "weight_config": "balanced",
+    "total_samples": 100,
+    "selected_samples": 69,
+    "rejected_samples": 31
+  },
+  "files": {
+    "run_summary": "reference/ref_101/run_summary.json",
+    "config": "reference/ref_101/config.resolved.yaml",
+    "samples": [
+      "reference/ref_101/samples.jsonl"
+    ],
+    "invalid_samples": [
+      "reference/ref_101/invalid_samples.jsonl"
+    ],
+    "evaluations": "reference/ref_101/evaluations.jsonl",
+    "selected_samples": "reference/ref_101/selected_samples.jsonl",
+    "rejected_samples": "reference/ref_101/rejected_samples.jsonl"
+  },
+  "aprsynth_version": "1.0.1",
+  "output_dir": "reference/ref_101",
+  "models": [
+    "Qwen/Qwen2.5-32B-Instruct"
+  ],
+  "evaluators": [
+    "Qwen/Qwen2.5-32B-Instruct"
+  ],
+  "prompt_versions": {
+    "generation": "tagged-generation-v2",
+    "evaluation": "patch-evaluation-v1"
+  },
+  "sampling": "stratified",
+  "languages": [
+    "Python",
+    "Java",
+    "C++",
+    "JavaScript",
+    "Ruby",
+    "Go",
+    "Pascal",
+    "Swift",
+    "Kotlin",
+    "Rust",
+    "PHP",
+    "C#"
+  ],
+  "bugs": [
+    "Off-by-one errors",
+    "Infinite loops",
+    "Incorrect loop boundaries",
+    "Resource leaks (e.g., open files or sockets not being closed)",
+    "Concurrency issues (e.g., race conditions, deadlocks)",
+    "Improper error handling (e.g., missing exceptions or uncaught exceptions)",
+    "Incorrect conditionals (e.g., wrong boolean expressions)",
+    "SQL injections or unsafe user input handling",
+    "Memory leaks or buffer overflows (for C/C++ code)",
+    "Misuse of data structures (e.g., incorrect initialization or access)",
+    "Incorrect use of API methods or functions",
+    "Inconsistent state in object-oriented code (e.g., failing to update object attributes correctly)",
+    "Arithmetic errors (e.g., division by zero or integer overflows)"
+  ]
+}
