@@ -22,11 +22,11 @@ def validate_model_output(
     if fixed_lines < min_lines:
         errors.append(f"fixed code has fewer than {min_lines} lines")
 
-    compact_buggy_code = _without_whitespace(buggy_code)
-    compact_fixed_code = _without_whitespace(fixed_code)
-    has_code_change = compact_buggy_code != compact_fixed_code
+    significant_buggy_lines = _significant_lines(buggy_code)
+    significant_fixed_lines = _significant_lines(fixed_code)
+    has_code_change = significant_buggy_lines != significant_fixed_lines
     if options.require_difference and not has_code_change:
-        errors.append("buggy and fixed code differ only in whitespace")
+        errors.append("buggy and fixed code differ only in blank lines or trailing spaces")
 
     max_ratio = options.max_changed_line_ratio
     if max_ratio is not None:
@@ -68,5 +68,5 @@ def _stripped_non_blank_lines(code: str) -> list[str]:
     return lines
 
 
-def _without_whitespace(code: str) -> str:
-    return "".join(code.split())
+def _significant_lines(code: str) -> list[str]:
+    return [line.rstrip() for line in code.splitlines() if line.strip()]
