@@ -1,8 +1,8 @@
 # APRSynth
 
-APRSynth is an open-source Python tool that uses large language models (LLMs) to build training data for automated program repair. From a single configuration file, it asks one or more generator models for pairs of buggy and fixed code, balanced across 12 programming languages and 13 bug categories. An ensemble of LLM evaluators scores each pair on five quality criteria, and only the pairs whose weighted score reaches a configurable threshold are kept.
+APRSynth is an open-source Python tool that uses large language models (LLMs) to build training data for automated program repair. From a single configuration file, it asks one or more generator models for pairs of buggy and fixed code, spreading the requests evenly across 12 programming languages and 13 bug categories. An ensemble of LLM evaluators scores each pair on five quality criteria, and only the pairs whose weighted score reaches a configurable threshold are kept.
 
-Every request is sent with a fixed seed and each run saves its configuration and a summary of every stage, so a run can be repeated with identical requests and each sample traced back to its origin. APRSynth packages the pipeline of our previous study ([de-Fitero-Dominguez et al., 2026](https://doi.org/10.1016/j.eswa.2026.132154)).
+Every request is sent with a fixed seed and each run saves its configuration and a summary of every stage, so a run can be repeated with the same initial requests and each sample traced back to its origin. The serving backend does not guarantee identical outputs, although with one generation worker the demo configuration gave the same samples on the same machine. APRSynth packages the pipeline of our previous study ([de-Fitero-Dominguez et al., 2026](https://doi.org/10.1016/j.eswa.2026.132154)).
 
 ## Pipeline
 
@@ -27,7 +27,7 @@ uv sync --extra serve # also serve models locally with vLLM
 
 ## Usage
 
-The demo configuration generates 100 examples with a single locally served model, evaluates them with the same model, and keeps the samples whose score reaches 8.5.
+The demo configuration generates 100 examples with a single locally served model, evaluates them with the same model, and keeps the samples whose score reaches 8.5. The output of this run for version 1.0.1 is in `reference_run/`.
 
 ```bash
 uv run aprsynth pipeline --config configs/demo.yaml
